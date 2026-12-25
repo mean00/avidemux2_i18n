@@ -2,8 +2,11 @@
 
 MACRO(FIND_LRELEASE)
   IF(NOT LRELEASE_EXECUTABLE AND NOT LRELEASE_NOT_FOUND)
-    SET(QT_EXE "$ENV{QTDIR}/bin")
-    MESSAGE(STATUS "Looking up lrelease (${QT_EXE})")
+    MESSAGE(STATUS "Looking for lrelease")
+    IF(NOT "$ENV{QTDIR}" STREQUAL "")
+      SET(QT_EXE "$ENV{QTDIR}/bin")
+      MESSAGE(STATUS "Looking for lrelease in ${QT_EXE} first")
+    ENDIF()
     FIND_PROGRAM(LRELEASE_EXECUTABLE lrelease
         PATHS ${QT_EXE}
         /usr/lib/${QT_EXTENSION}/bin
